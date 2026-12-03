@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 use Mockery\Generator\Parameter;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('canchas.index');
 });
 
 Route::get('/dashboard', function () {
