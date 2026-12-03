@@ -38,3 +38,36 @@ table tbody tr {
 table tbody tr:hover {
     background-color: #f1f5f9;
 }
+
+/* Estilos generales para tarjetas, inputs y botones */
+.bg-white.shadow-sm {
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+select {
+    border-color: #cbd5e1;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    outline: none;
+}
+
+button,
+a.bg-gray-800 {
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+button:hover,
+a.bg-gray-800:hover {
+    opacity: 0.92;
+}
