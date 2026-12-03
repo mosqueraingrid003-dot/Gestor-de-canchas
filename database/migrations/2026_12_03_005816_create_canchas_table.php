@@ -6,24 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('canchas', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
-            $table->string('nombre');
-            $table->enum('tipo', ['futbol', 'basketball', 'tenis', 'padel']);
+            $table->string('nombre', 100);
+            $table->enum('tipo', ['futbol', 'baloncesto', 'voleibol']);
             $table->decimal('precio_hora', 12, 2);
             $table->boolean('estado')->default(true);
+            $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('canchas');

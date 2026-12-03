@@ -8,20 +8,11 @@ class Reserva extends Model
 {
     protected $table = 'reservas';
 
-    protected $fillable = [
-        'cancha_id',
-        'Cliente',
-        'telefono',
-        'fecha',
-        'hora',
-        'valor',
-        'estado',
-    ];
+    protected $fillable = ['cancha_id', 'cliente', 'telefono', 'fecha', 'hora', 'valor', 'estado'];
 
     protected $casts = [
-        "fecha" => "date",
+        'fecha' => 'date',
         'valor' => 'decimal:2',
-        'estado' => 'boolean',
     ];
 
     public function cancha()

@@ -8,16 +8,11 @@ class Cancha extends Model
 {
     protected $table = 'canchas';
 
-    protected $fillable = [
-        'nombre',
-        'valor',
-        'tipo',
-        'estado',
-    ];
+    protected $fillable = ['nombre', 'tipo', 'precio_hora', 'estado'];
 
     protected $casts = [
-        "estado" => "boolean",
-        'valor' => 'decimal:2',
+        'estado' => 'boolean',
+        'precio_hora' => 'decimal:2',
     ];
 
     public function reservas()

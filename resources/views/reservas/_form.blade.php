@@ -1,48 +1,83 @@
 <div class="mb-4">
-    <label for="cancha_id" class="block text-gray-700 font-bold mb-2">Cancha:</label>
-    <select name="cancha_id" id="cancha_id" class="border rounded w-full py-2 px-3 text-gray-700">
+    <x-input-label for="cancha_id" value="Cancha" />
+    <select id="cancha_id" name="cancha_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+        <option value="" data-precio="">-- Seleccione una cancha --</option>
         @foreach ($canchas as $cancha)
-            <option value="{{ $cancha->id }}" {{ (isset($reserva) && $reserva->cancha_id == $cancha->id) ? 'selected' : '' }}>
-                {{ $cancha->nombre }}
+            <option value="{{ $cancha->id }}"
+                    data-precio="{{ $cancha->precio_hora }}"
+                    @selected(old('cancha_id', $reserva->cancha_id) == $cancha->id)>
+                {{ $cancha->nombre }} ({{ ucfirst($cancha->tipo) }}){{ $cancha->estado ? '' : ' - INACTIVA' }}
             </option>
         @endforeach
     </select>
 </div>
 
 <div class="mb-4">
-    <label for="Cliente" class="block text-gray-700 font-bold mb-2">Cliente:</label>
-    <input type="text" name="Cliente" id="Cliente" value="{{ old('Cliente', $reserva->Cliente ?? '') }}" class="border rounded w-full py-2 px-3 text-gray-700">
+    <x-input-label for="cliente" value="Cliente" />
+    <x-text-input id="cliente" name="cliente" type="text" class="mt-1 block w-full"
+                  :value="old('cliente', $reserva->cliente)" />
 </div>
 
 <div class="mb-4">
-    <label for="telefono" class="block text-gray-700 font-bold mb-2">Teléfono:</label>
-    <input type="text" name="telefono" id="telefono" value="{{ old('telefono', $reserva->telefono ?? '') }}" class="border rounded w-full py-2 px-3 text-gray-700">
+    <x-input-label for="telefono" value="Teléfono" />
+    <x-text-input id="telefono" name="telefono" type="text" class="mt-1 block w-full"
+                  :value="old('telefono', $reserva->telefono)" />
 </div>
 
 <div class="mb-4">
-    <label for="fecha" class="block text-gray-700 font-bold mb-2">Fecha:</label>
-    <input type="date" name="fecha" id="fecha" value="{{ old('fecha', $reserva->fecha ?? '') }}" class="border rounded w-full py-2 px-3 text-gray-700">
+    <x-input-label for="fecha" value="Fecha" />
+    <x-text-input id="fecha" name="fecha" type="date" class="mt-1 block w-full"
+                  :value="old('fecha', $reserva->fecha?->format('Y-m-d'))" />
 </div>
 
 <div class="mb-4">
-    <label for="hora" class="block text-gray-700 font-bold mb-2">Hora:</label>
-    <input type="time" name="hora" id="hora" value="{{ old('hora', $reserva->hora ?? '') }}" class="border rounded w-full py-2 px-3 text-gray-700">
+    <x-input-label for="hora" value="Hora (cada reserva dura una hora)" />
+    <select id="hora" name="hora" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+        <option value="">-- Seleccione --</option>
+        @for ($h = 0; $h < 24; $h++)
+            @php $horaTexto = str_pad($h, 2, '0', STR_PAD_LEFT) . ':00'; @endphp
+            <option value="{{ $horaTexto }}" @selected(old('hora', substr((string) $reserva->hora, 0, 5)) == $horaTexto)>
+                {{ $horaTexto }}
+            </option>
+        @endfor
+    </select>
 </div>
 
+{{-- El valor solo se muestra (sin name), no se envía ni se escribe --}}
 <div class="mb-4">
-    <label for="valor" class="block text-gray-700 font-bold mb-2">Valor:</label>
-    <input type="number" step="0.01" name="valor" id="valor" value="{{ old('valor', $reserva->valor ?? '') }}" class="border rounded w-full py-2 px-3 text-gray-700">       
-</div>      
+    <x-input-label for="valor" value="Valor (automático)" />
+    <input id="valor" type="text" readonly
+           class="mt-1 block w-full border-gray-300 rounded-md shadow-sm bg-gray-100"
+           value="{{ $reserva->valor ? '$ ' . number_format($reserva->valor, 0, ',', '.') : '' }}">
+</div>
+
+{{-- El estado solo se elige al editar; al crear queda "pendiente" --}}
+@if ($reserva->exists)
+    <div class="mb-4">
+        <x-input-label for="estado" value="Estado" />
+        <select id="estado" name="estado" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+            @foreach (['pendiente' => 'Pendiente', 'confirmada' => 'Confirmada', 'cancelada' => 'Cancelada'] as $valor => $texto)
+                <option value="{{ $valor }}" @selected(old('estado', $reserva->estado) == $valor)>{{ $texto }}</option>
+            @endforeach
+        </select>
+    </div>
+@endif
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const canchaSelect = document.getElementById('cancha_id');
-        const valorInput = document.getElementById('valor');
+    // Muestra el precio de la cancha elegida en el campo "Valor"
+    const selectCancha = document.getElementById('cancha_id');
+    const campoValor = document.getElementById('valor');
 
-        canchaSelect.addEventListener('change', function () {
-            const selectedOption = canchaSelect.options[canchaSelect.selectedIndex];
-            const precio = selectedOption.dataset.precio || 0;
-            valorInput.value = precio;
-        });
-    });
+    function mostrarValor() {
+        const opcion = selectCancha.options[selectCancha.selectedIndex];
+        const precio = opcion.dataset.precio;
+        campoValor.value = precio ? '$ ' + Number(precio).toLocaleString('es-CO') : '';
+    }
+
+    selectCancha.addEventListener('change', mostrarValor);
+
+    // Si se volvió al formulario por un error, recuperar el valor mostrado
+    if (campoValor.value === '') {
+        mostrarValor();
+    }
 </script>
