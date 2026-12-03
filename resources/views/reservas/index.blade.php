@@ -26,16 +26,16 @@
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-sm">
-                        <thead>
+                       <thead>
                             <tr class="border-b font-semibold">
-                                <th class="py-2 pr-4 text-left">Cancha</th>
-                                <th class="py-2 pr-4 text-left">Cliente</th>
-                                <th class="py-2 pr-4 text-left">Teléfono</th>
-                                <th class="py-2 pr-4 text-left">Fecha</th>
-                                <th class="py-2 pr-4 text-left">Hora</th>
-                                <th class="py-2 pr-4 text-left">Valor</th>
-                                <th class="py-2 pr-4 text-left">Estado</th>
-                                <th class="py-2 text-left">Acciones</th>
+                                <th class="py-2 pr-4" style="text-align: left;">Cancha</th>
+                                <th class="py-2 pr-4" style="text-align: left;">Cliente</th>
+                                <th class="py-2 pr-4" style="text-align: left;">Teléfono</th>
+                                <th class="py-2 pr-4" style="text-align: left;">Fecha</th>
+                                <th class="py-2 pr-4" style="text-align: left;">Hora</th>
+                                <th class="py-2 pr-4" style="text-align: left;">Valor</th>
+                                <th class="py-2 pr-4" style="text-align: left;">Estado</th>
+                                <th class="py-2" style="text-align: left;">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>

@@ -17,15 +17,15 @@
                 </div>
 
                 <table class="w-full text-left text-sm">
-                    <thead>
-                        <tr class="border-b font-semibold">
-                            <th class="py-2 pr-4 text-left">Nombre</th>
-                            <th class="py-2 pr-4 text-left">Tipo</th>
-                            <th class="py-2 pr-4 text-left">Precio por hora</th>
-                            <th class="py-2 pr-4 text-left">Estado</th>
-                            <th class="py-2 text-left">Acciones</th>
-                        </tr>
-                    </thead>
+                <thead>
+                    <tr class="border-b font-semibold">
+                        <th class="py-2 pr-4" style="text-align: left;">Nombre</th>
+                        <th class="py-2 pr-4" style="text-align: left;">Tipo</th>
+                        <th class="py-2 pr-4" style="text-align: left;">Precio por hora</th>
+                        <th class="py-2 pr-4" style="text-align: left;">Estado</th>
+                        <th class="py-2" style="text-align: left;">Acciones</th>
+                    </tr>
+                </thead>             
                     <tbody>
                         @forelse ($canchas as $cancha)
                             <tr class="border-b">
